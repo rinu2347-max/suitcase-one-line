@@ -8,7 +8,9 @@ def main() -> int:
     p = Path(__file__).with_name("entry.txt")
     try: text = p.read_text(encoding="utf-8").strip()
     except OSError: text = ""
-    ok = len(text.splitlines()) == 1 and 1 <= len(text) <= 160
+    # One line only, 1-160 chars, and it must speak as the suitcase ("me"/"I").
+    ok = (len(text.splitlines()) == 1 and 1 <= len(text) <= 160
+          and " me " in f" {text.lower()} ")
     entry = text if ok else FALLBACK
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     try:
